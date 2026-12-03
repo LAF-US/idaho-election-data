@@ -5,7 +5,7 @@ The site stores each race, ballot question and voter-statistics table as one num
 Each contest has its own page (/eng/TAB/view/N), and that page links the contest's own CSV
 (/eng/TAB/download/N/show_granularity_dt_id:G/.csv) at the finest breakdown the contest has.
 
-This reads each tab's search page one year at a time (every even year from 1990 through 2024) and
+This reads each tab's search page one year at a time (every even year from 1990 through this year) and
 collects the contest numbers the page lists. A search page lists at most 1,000 contests; when a
 year is over that limit, it reads that year one county at a time instead, with the site's own
 county filter (filter_by_division_id), using the county numbers from the page's county list.
@@ -34,7 +34,7 @@ import concurrent.futures, hashlib, html, os, re, sys, time, urllib.error, urlli
 
 SITE = 'https://canvass.sos.idaho.gov'
 TABS = ['contests', 'ballot_questions', 'voter_stats']
-FIRST, LAST = 1990, 2024
+FIRST, LAST = 1990, time.gmtime().tm_year  # the site lists even years only; a year it doesn't list yet finds nothing
 OVER_LIMIT = b'narrow your search'  # the site's text when a search has 1,000 results or more
 
 
